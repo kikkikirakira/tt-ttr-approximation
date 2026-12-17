@@ -7,6 +7,12 @@ A(i_1,\ldots,i_d)=g(x_1(i_1),\ldots,x_d(i_d)),
 \qquad M(i_1,\ldots,i_d)=\prod_{k=1}^d p_k(i_k).
 ```
 
+## Extension beyond exact arithmetic
+
+The original TT-TTR construction supports exact addition, subtraction and multiplication of discretized random variables, but its arithmetic-specific structure is not generally preserved under nonlinear operations such as division and exponentiation (Kirsten et al., 2025, [Section 7.1](https://arxiv.org/html/2508.06303v2)).
+
+The extension implemented here does not rely on exact TT rules for the constituent arithmetic operations of g. It instead treats the support tensor A as a black-box tensor of function values and approximates it through adaptive cross interpolation. The probability masses remain unchanged for independent input variables. Thus a function can include nonlinear transformations, provided it can be evaluated on the input grid and has a sufficiently accurate low-rank TT approximation for the chosen rank cap. This is a representation-level extension, not a guarantee of efficient exact nonlinear arithmetic.
+
 ## Tensor trains
 
 Approximate only A, using
