@@ -6,9 +6,35 @@ Developed by Kira Imamura as part of a graduate research-laboratory internship.
 
 [日本語の説明](docs/README.ja.md) · [Algorithm and limitations](docs/algorithm.md)
 
+## Research motivation and contribution
+
+### Limitation of conventional TT-TTR
+
+The original TT-TTR approach by Kirsten et al. [1] provides compressed, exact arithmetic for addition, subtraction, and multiplication on discrete probability distributions. However, division, exponentiation, and more general nonlinear transformations need not preserve the compact tensor-train structure used by its arithmetic construction. The authors identify this as an open challenge in [Section 7.1 of the original paper](https://arxiv.org/html/2508.06303v2).
+
+### Extension implemented in this project
+
+This project addresses that limitation by combining TT-TTR with two-site TT-DMRG-cross. Rather than requiring an exact arithmetic-specific construction, it approximates the support (value) tensor of a general nonlinear function directly from selected evaluations on the input grid. For independent inputs, the exact rank-one mass representation is retained.
+
+| Aspect | Conventional TT-TTR [1] | Approximate TT-TTR (this project) |
+|---|---|---|
+| Operations | Exact addition, subtraction, and multiplication | Approximate evaluation of general nonlinear functions, including functions involving division, trigonometric terms and minima |
+| Support tensor | Constructed by arithmetic-specific rules | Approximated with two-site TT-DMRG-cross using selected function evaluations |
+| TT ranks | Determined and updated by the arithmetic construction | Adaptively selected through local SVD truncation, subject to a rank cap |
+| Mass tensor (independent inputs) | Exact factorized probability masses | Retains the exact rank-one representation |
+| Accuracy | Exact for supported arithmetic, within floating-point precision on the discrete input grid | Function-, rank- and tolerance-dependent approximation; validated against direct enumeration |
+
+The main contributions of this project are:
+
+1. **Extension to nonlinear distributional arithmetic:** construct an approximate TT representation of the support tensor for a user-defined multivariate function without having to form the full dense tensor.
+2. **Adaptive low-rank approximation:** implement two-site TT-DMRG-cross using SVD, Maxvol pivot selection, bidirectional sweeps and cached black-box evaluations.
+3. **Numerical validation:** evaluate output distributions, statistical moments, stored tensor entries and execution time against exact finite-grid enumeration and Monte Carlo.
+
+The project builds on existing TT-TTR and TT-cross algorithms rather than proposing those underlying methods as new. It extends the range of functions handled by the compressed support representation; it does **not** guarantee low rank or accuracy for every nonlinear function, and full-histogram aggregation still requires enumeration in the primary implementation. The exact sparse baseline included in this repository is specifically for weighted sums.
+
 ## Overview
 
-For independent discrete inputs \(X_1,\ldots,X_d\), this project estimates the output distribution of \(Y=g(X_1,\ldots,X_d)\).
+For independent discrete inputs $X_1,\ldots,X_d$, this project estimates the output distribution of $Y=g(X_1,\ldots,X_d)$.
 
 - **Support (value) tensor:** approximate the nonlinear function on a discrete grid by TT-DMRG-cross using cached black-box evaluations, two-site SVD, approximate maximum-volume pivot selection, and alternating sweeps.
 - **Mass tensor:** represent the joint probability exactly, up to floating-point arithmetic, as a rank-one TT for independent inputs.
