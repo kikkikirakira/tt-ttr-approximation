@@ -1,0 +1,48 @@
+{
+  "kind": "sinc_sum",
+  "dimension": 6,
+  "support_points_per_dimension": 7,
+  "states": 117649,
+  "seed": 10,
+  "max_rank": 20,
+  "sweeps": 4,
+  "eps": 1e-10,
+  "mc_samples": 10000,
+  "tt_ranks": [
+    1,
+    7,
+    8,
+    8,
+    8,
+    7,
+    1
+  ],
+  "unique_cross_evaluations": 19855,
+  "stored_value_tt_entries": 1778,
+  "stored_mass_tt_entries": 42,
+  "dense_value_and_mass_entries": 235298,
+  "dense_to_tt_entry_ratio": 129.2846153846154,
+  "tt": {
+    "histogram_l1": 4.80412584713541e-13,
+    "histogram_linf": 2.9340418983281324e-13,
+    "in_bin_probability": 1.0000000000005056,
+    "mean": 0.6836583664992322,
+    "std": 0.324432406438512,
+    "cross_seconds": 0.38729964699996344,
+    "collection_seconds": 0.22921602999986135
+  },
+  "exact": {
+    "mean": 0.6836583664996371,
+    "std": 0.324432406438835,
+    "in_bin_probability": 1.0000000000002303,
+    "seconds": 0.05576806299995951
+  },
+  "mc": {
+    "histogram_l1": 0.02874707817293247,
+    "histogram_linf": 0.005621791940526671,
+    "in_bin_probability": 1.0,
+    "mean": 0.6790252334258484,
+    "std": 0.3265404893926989,
+    "seconds": 0.0182973949999905
+  }
+}

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tt-ttr-approximation"
+version = "0.1.0"
+description = "Research implementation of nonlinear TT-TTR with two-site TT-DMRG-cross"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "matplotlib>=3.6"]
+readme = "README.md"
+
+[project.scripts]
+ttttr-benchmark = "ttttr.benchmark:main"
+
+[tool.setuptools.packages.find]
+include = ["ttttr*"]
